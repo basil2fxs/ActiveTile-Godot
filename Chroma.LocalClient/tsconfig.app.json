@@ -32,7 +32,7 @@
     },
     "types": [
         "node",
-        "vite-plugin-vue-layouts/client",
+        "vite-plugin-vue-layouts-next/client",
         "vite-plugin-pages/client",
         "vite/client"
     ],

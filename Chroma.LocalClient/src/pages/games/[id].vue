@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { defineProps } from "vue";
 import { type GameDefinition, useGameStore } from "@/store/gameStore.ts";
 const props = defineProps({
     id: {
