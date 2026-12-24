@@ -44,8 +44,9 @@ runs:
       shell: bash
       working-directory: '$HOME/Downloads'
       run: |
-        unzip ./godot.zip
-        mkdir C:/Godot/
+        # 7z ships on the GitHub Windows runners; the Git Bash there no longer has unzip.
+        7z x -y ./godot.zip
+        mkdir -p C:/Godot/
         mv ./Godot_v${{ inputs.godot-version }}-stable_mono_win64 C:/Godot/Godot_v${{ inputs.godot-version }}-stable_mono_win64
 
     - name: Cache Godot Export Templates
@@ -72,7 +73,7 @@ runs:
         GODOT_TEMPLATES_DIR: '$HOME/AppData/Roaming/Godot/export_templates'
       working-directory: '$HOME/Downloads'
       run: |
-        unzip ./Godot_v${{ inputs.godot-version }}-stable_mono_export_templates.tpz
+        7z x -y ./Godot_v${{ inputs.godot-version }}-stable_mono_export_templates.tpz
         mkdir -p "$GODOT_TEMPLATES_DIR"
         mv ./templates "$GODOT_TEMPLATES_DIR/${{ inputs.godot-version }}.stable.mono"
 
