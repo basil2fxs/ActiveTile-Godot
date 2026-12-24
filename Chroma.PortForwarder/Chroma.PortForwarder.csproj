@@ -6,6 +6,10 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <PublishSingleFile>true</PublishSingleFile>
+    <!-- Analysis only. Left on, the SDK adds a hidden Microsoft.NET.ILLink.Tasks package whose
+         version follows the installed SDK patch, so packages.lock.json goes stale every month
+         and the locked-mode restore in CI fails with NU1004. Publishing is not affected. -->
+    <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
     <SelfContained>true</SelfContained>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
 
